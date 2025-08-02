@@ -1,0 +1,43 @@
+﻿@model formulario.Models.Cliente
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Bienvenido al formulario de nuevos jugadores de LOL </h1>
+
+    <div>
+
+        <form asp-action ="Registrar" asp-controller ="Home" method="post">
+            <input type = "text"  name= "nombre" placeholder = "Ingresa tu nombre"/>
+            <button type = "submit"> submit</button>
+        </form>
+        
+        
+        <form asp-action="RegistrarCliente" asp-controller="Home" method="post">
+                <input type="text" name="cliente.Nombre" placeholder="Ingresa tu nombre">
+                <input type="text" name="cliente.Apellido" placeholder="Ingresa tu Apellido">
+                <input type="text" name="cliente.Edad" placeholder="Ingresa tu Edad">
+                <input type="text" name="cliente.Email" placeholder="Ingresa tu Email">
+                <input type="text" name="cliente.AnosJuego" placeholder="Ingresa tus años jugando">
+                <label for="cliente.Frecuencia">Frecuencia de juego:</label>
+                <select name="cliente.Frecuencia" id="cliente.Frecuencia">
+                <option value="">-- Selecciona una opción --</option>
+                <option value="DIARIO">DIARIO</option>
+                <option value="SEMANAL">SEMANAL</option>
+                <option value="MENSUAL">MENSUAL</option>
+                </select>
+
+                <button type = "submit"> Enviar</button>
+        </form>
+
+          
+
+
+    </div>
+
+    <p>@ViewData["mensaje"]</p>
+
+
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
